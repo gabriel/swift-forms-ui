@@ -1,5 +1,13 @@
 import SwiftUI
 
+#if os(macOS)
+enum FormRowLayout {
+    static let horizontalInset: CGFloat = 10
+    static let verticalInset: CGFloat = 9
+    static let minimumHeight: CGFloat = 42
+}
+#endif
+
 /// Grouped form sections with native controls and subtle group fills.
 public struct GroupedForm<Content: View>: View {
     @Environment(\.pixelLength) private var pixelLength
@@ -41,7 +49,7 @@ public struct GroupedForm<Content: View>: View {
         ForEach(section.header) { header in
             header.font(.body.weight(.bold))
                 .accessibilityAddTraits(.isHeader)
-                .padding(.horizontal, 10)
+                .padding(.horizontal, FormRowLayout.horizontalInset)
         }
     }
 
@@ -57,11 +65,11 @@ public struct GroupedForm<Content: View>: View {
                 }
                 row
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.vertical, 9)
-                    .frame(minHeight: 42)
+                    .padding(.vertical, FormRowLayout.verticalInset)
+                    .frame(minHeight: FormRowLayout.minimumHeight)
             }
         }
-        .padding(.horizontal, 10)
+        .padding(.horizontal, FormRowLayout.horizontalInset)
         .background(.primary.opacity(0.025), in: .rect(cornerRadius: 8))
     }
 
@@ -69,7 +77,7 @@ public struct GroupedForm<Content: View>: View {
         ForEach(section.footer) { footer in
             footer.font(.footnote)
                 .foregroundStyle(.secondary)
-                .padding(.horizontal, 10)
+                .padding(.horizontal, FormRowLayout.horizontalInset)
         }
     }
     #endif
