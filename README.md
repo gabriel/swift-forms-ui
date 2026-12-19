@@ -42,6 +42,38 @@ Use SwiftUI sections, headers, footers, and controls inside `GroupedForm`. On iO
 
 `FormRow`, `FormPicker`, and `FormToggle` accept an optional `subtitle:`. A row can also display an action or a read-only shortcut such as `FormShortcut(["⌘", "↩"], accessibilityLabel: "Command Return")`. Your app owns navigation, state, and keyboard handling.
 
+## Expandable rows
+
+Use `FormDisclosure` for inline content. It starts collapsed and owns its expansion state. The whole header responds to clicks, including the space between the title and chevron. Expanded text and controls sit outside the button.
+
+Use `FormDisclosureButton` with a binding when the parent controls expansion or the extra fields need separate rows. Place those rows beside the button in the same section.
+
+```swift
+import FormsUI
+import SwiftUI
+
+struct DeliveryOptions: View {
+    @State private var advanced = false
+    @State private var signature = false
+
+    var body: some View {
+        GroupedForm {
+            Section {
+                FormDisclosure("Instructions") {
+                    Text("Collect your parcel at the front desk.").textSelection(.enabled)
+                }
+                FormDisclosureButton("Advanced", isExpanded: $advanced)
+                if advanced {
+                    FormToggle("Require signature", isOn: $signature)
+                }
+            }
+        }
+    }
+}
+```
+
+The disclosure controls were added after 0.1.0. Use a revision that includes them if your resolved version is still 0.1.0.
+
 ## License
 
 Extracted from [Swift Settings UI](https://github.com/gabriel/swift-settings-ui), originally part of [Fritz](https://github.com/gabriel/fritz). Released under the [GNU Affero General Public License v3.0](LICENSE).
