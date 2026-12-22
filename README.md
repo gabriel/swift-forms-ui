@@ -42,6 +42,41 @@ Use SwiftUI sections, headers, footers, and controls inside `GroupedForm`. On iO
 
 `FormRow`, `FormPicker`, and `FormToggle` accept an optional `subtitle:`. A row can also display an action or a read-only shortcut such as `FormShortcut(["⌘", "↩"], accessibilityLabel: "Command Return")`. Your app owns navigation, state, and keyboard handling.
 
+## Inline search
+
+Place `FormSearchField` above a form to keep search visible as the results scroll.
+It uses `NSSearchField` on macOS and `UISearchTextField` on iOS. The binding
+updates as you type or clear the field. The host decides which records match.
+
+```swift
+import FormsUI
+import SwiftUI
+
+struct CitySearch: View {
+    let cities: [String]
+    @State private var query = ""
+
+    var body: some View {
+        let matches = cities.filter { query.isEmpty || $0.localizedStandardContains(query) }
+        VStack {
+            FormSearchField("Search cities", text: $query)
+                .padding(.horizontal)
+            if matches.isEmpty {
+                ContentUnavailableView.search(text: query)
+            } else {
+                GroupedForm {
+                    Section("Cities") {
+                        ForEach(matches, id: \.self) { city in Text(city) }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+For inline search, select a package revision that includes `FormSearchField`.
+
 ## Expandable rows
 
 Use `FormDisclosure` for inline content. It starts collapsed and owns its expansion state. The whole header responds to clicks, including the space between the title and chevron. Expanded text and controls sit outside the button.
