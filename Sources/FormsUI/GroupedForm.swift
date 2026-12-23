@@ -1,12 +1,16 @@
 import SwiftUI
 
-#if os(macOS)
-enum FormRowLayout {
+/// Position of a row's content relative to its label.
+public enum FormRowLayout: Sendable {
+    case inline
+    case stacked
+
+    #if os(macOS)
     static let horizontalInset: CGFloat = 10
     static let verticalInset: CGFloat = 9
     static let minimumHeight: CGFloat = 42
+    #endif
 }
-#endif
 
 /// Grouped form sections with native controls and subtle group fills.
 public struct GroupedForm<Content: View>: View {
@@ -83,26 +87,34 @@ public struct GroupedForm<Content: View>: View {
     #endif
 }
 
-/// A two-line label paired with a trailing value, control, or action.
+/// A title and optional subtitle paired with a value, control, or action.
 public struct FormRow<Content: View>: View {
     private let title: LocalizedStringKey
     private let subtitle: LocalizedStringKey?
+    private let layout: FormRowLayout
     private let content: Content
 
     public init(
         _ title: LocalizedStringKey, subtitle: LocalizedStringKey? = nil,
-        @ViewBuilder content: () -> Content
+        layout: FormRowLayout = .inline, @ViewBuilder content: () -> Content
     ) {
         self.title = title
         self.subtitle = subtitle
+        self.layout = layout
         self.content = content()
     }
 
     public var body: some View {
-        LabeledContent {
-            content
-        } label: {
-            FormLabel(title: title, subtitle: subtitle)
+        let label = FormLabel(title: title, subtitle: subtitle)
+        switch layout {
+        case .inline:
+            LabeledContent { content } label: { label }
+        case .stacked:
+            VStack(alignment: .leading, spacing: 8) {
+                label
+                content
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }
@@ -176,23 +188,45 @@ public struct FormShortcut: View {
     }
 }
 
+/// A menu for longer lists or a row of segments for a few short options.
+public enum FormPickerStyle: Sendable {
+    case menu
+    case segmented
+}
+
 public struct FormPicker<Selection: Hashable, Content: View>: View {
     private let title: LocalizedStringKey
     private let subtitle: LocalizedStringKey?
+    private let style: FormPickerStyle
     private let selection: Binding<Selection>
     private let content: Content
 
     public init(
         _ title: LocalizedStringKey, subtitle: LocalizedStringKey? = nil,
-        selection: Binding<Selection>, @ViewBuilder content: () -> Content
+        selection: Binding<Selection>, style: FormPickerStyle = .menu,
+        @ViewBuilder content: () -> Content
     ) {
         self.subtitle = subtitle
         self.title = title
+        self.style = style
         self.selection = selection
         self.content = content()
     }
 
     public var body: some View {
+        switch style {
+        case .menu:
+            menu
+        case .segmented:
+            FormRow(title, subtitle: subtitle, layout: .stacked) {
+                Picker(title, selection: selection) { content }
+                    .labelsHidden()
+                    .pickerStyle(.segmented)
+            }
+        }
+    }
+
+    private var menu: some View {
         #if os(iOS)
         Picker(selection: selection) {
             content
