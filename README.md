@@ -2,6 +2,8 @@
 
 Build grouped forms for iPhone, iPad, and Mac with SwiftUI. Requires Swift 6 and iOS 18+ or macOS 15+. The package has no dependencies.
 
+<img src="docs/order-form.png" width="460" alt="Grouped macOS order form with a quantity picker, express delivery switch, total, address edit button, and Command-Return shortcut to place the order.">
+
 ## Install
 
 Add the package to your Swift Package Manager dependencies.
