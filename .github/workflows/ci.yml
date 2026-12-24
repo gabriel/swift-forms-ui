@@ -18,3 +18,5 @@ jobs:
       - run: swift test
       - run: swift build -c release
       - run: xcodebuild build -scheme swift-forms-ui -destination 'generic/platform=iOS Simulator'
+      - run: xcodebuild build -project Examples/FormsGallery.xcodeproj -scheme FormsGallery -destination 'platform=macOS'
+      - run: xcodebuild build -project Examples/FormsGallery.xcodeproj -scheme FormsGallery -destination 'generic/platform=iOS Simulator'

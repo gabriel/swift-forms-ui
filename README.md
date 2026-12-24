@@ -2,11 +2,42 @@
 
 Build grouped forms for iPhone, iPad, and Mac with SwiftUI. Requires Swift 6 and iOS 18+ or macOS 15+. The package has no dependencies.
 
-<img src="docs/order-form.png" width="460" alt="Grouped macOS order form with a quantity picker, express delivery switch, total, address edit button, and Command-Return shortcut to place the order.">
+## Forms Gallery
+
+Open [FormsGallery.xcodeproj](Examples/FormsGallery.xcodeproj) in Xcode, choose **FormsGallery** and run on My Mac or an iPhone or iPad simulator. The app uses the local package. Edit a workshop, change its venue or seat count, then open **Layouts** to see the updated preview. **Reset** restores the sample data.
+
+### [Fields](Examples/FormsGallery/Fields.swift)
+
+Use `FormTextField` with a string or a formatted value such as a price. `FormSecureField` masks the access code, `FormTextEditor` handles multiple lines, and `FormSearchField` filters the venue list as you type.
+
+<p>
+  <img src="docs/screenshots/mac-fields.png" width="500" alt="Mac workshop form with title, currency, masked access code, multiline materials and a searchable venue list.">
+  <img src="docs/screenshots/iphone-fields.png" width="260" alt="The same fields in an iPhone grouped form with Glasshouse selected.">
+</p>
+
+### [Controls](Examples/FormsGallery/Controls.swift)
+
+`FormPicker` presents a menu by default. Pass `style: .segmented` for a few short choices. Set the start with `FormDatePicker`, choose a badge with `FormColorPicker`, and adjust capacity with `FormStepper`. Turning off the `FormToggle` disables the `FormSlider` and updates the price in the section footer.
+
+<p>
+  <img src="docs/screenshots/mac-controls.png" width="500" alt="Mac session and registration controls with segmented duration, date and time, color well, seat stepper, switch and 25% discount slider.">
+  <img src="docs/screenshots/iphone-controls.png" width="260" alt="iPhone controls with a skill menu, compact date and time pickers, color wheel, stepper, switch and stepped slider.">
+</p>
+
+### [Layouts](Examples/FormsGallery/Layouts.swift)
+
+Combine custom views and SwiftUI sections in `GroupedForm`. `FormRow` puts content beside the label by default. Use `layout: .stacked` to put a wider view such as a progress bar below it. **Materials** expands inline with `FormDisclosure`. **Reminders** uses `FormDisclosureButton` to reveal separate rows. The reset row pairs a `FormShortcut` with a button that handles the shortcut.
+
+<p>
+  <img src="docs/screenshots/mac-layouts.png" width="500" alt="Mac workshop preview with an Edit action, subtitle, stacked progress bar, expanded materials and reminders, and Shift-Command-R shortcut.">
+  <img src="docs/screenshots/iphone-layouts.png" width="260" alt="iPhone preview with Materials collapsed, Reminders expanded, a section footer and a Reset button.">
+</p>
 
 ## Install
 
-Add the package to your Swift Package Manager dependencies.
+For the gallery APIs, use a checkout that includes them. The 0.1.0 release includes the original grouped rows, menu picker, switch and shortcut.
+
+To depend on a tagged release with Swift Package Manager, add the package to your dependencies.
 
 ```swift
 .package(url: "https://github.com/gabriel/swift-forms-ui.git", from: "0.1.0")
@@ -77,8 +108,6 @@ struct CitySearch: View {
 }
 ```
 
-For inline search, select a package revision that includes `FormSearchField`.
-
 ## Expandable rows
 
 Use `FormDisclosure` for inline content. It starts collapsed and owns its expansion state. The whole header responds to clicks, including the space between the title and chevron. Expanded text and controls sit outside the button.
@@ -108,8 +137,6 @@ struct DeliveryOptions: View {
     }
 }
 ```
-
-The disclosure controls were added after 0.1.0. Use a revision that includes them if your resolved version is still 0.1.0.
 
 ## License
 

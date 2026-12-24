@@ -1,0 +1,46 @@
+name: FormsGallery
+packages:
+  swift-forms-ui:
+    path: ..
+options:
+  deploymentTarget:
+    macOS: "15.0"
+    iOS: "18.0"
+  createIntermediateGroups: true
+targets:
+  FormsGallery:
+    type: application
+    supportedDestinations: [macOS, iOS]
+    sources: [FormsGallery]
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        PRODUCT_BUNDLE_IDENTIFIER: org.swift-forms-ui.FormsGallery
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ENABLE_APP_SANDBOX: YES
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": "-"
+    dependencies:
+      - package: swift-forms-ui
+        product: FormsUI
+  GalleryUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [GalleryUITests]
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        PRODUCT_BUNDLE_IDENTIFIER: org.swift-forms-ui.FormsGalleryUITests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: FormsGallery
+schemes:
+  FormsGallery:
+    build:
+      targets:
+        FormsGallery: all
+    test:
+      targets:
+        - GalleryUITests
