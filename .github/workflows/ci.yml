@@ -35,10 +35,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: swift build --build-tests
+      - run: swift build --jobs 2 --build-tests
       - name: Run the form tests
         run: ${{ runner.environment == 'self-hosted' && 'runner-ci-session' || '' }} swift test --skip-build
-      - run: swift build -c release
-      - run: xcodebuild build -scheme swift-forms-ui -destination 'generic/platform=iOS Simulator'
-      - run: xcodebuild build -project Examples/FormsGallery.xcodeproj -scheme FormsGallery -destination 'platform=macOS'
-      - run: xcodebuild build -project Examples/FormsGallery.xcodeproj -scheme FormsGallery -destination 'generic/platform=iOS Simulator'
+      - run: swift build --jobs 2 -c release
+      - run: xcodebuild -jobs 2 build -scheme swift-forms-ui -destination 'generic/platform=iOS Simulator'
+      - run: xcodebuild -jobs 2 build -project Examples/FormsGallery.xcodeproj -scheme FormsGallery -destination 'platform=macOS'
+      - run: xcodebuild -jobs 2 build -project Examples/FormsGallery.xcodeproj -scheme FormsGallery -destination 'generic/platform=iOS Simulator'
